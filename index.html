@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursery Rhymes | Taniska's World</title>
+    <style>
+        /* --- Core Variables & Dark Theme --- */
+        :root {
+            --text-main: #ffffff;
+            --bg-dark: #0f172a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 30px 15px 60px;
+            text-align: center;
+        }
+
+        /* --- Navigation Button --- */
+        .back-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 12px 30px rgba(255, 255, 255, 0.4);
+        }
+
+        /* --- Dynamic Neon Banner --- */
+        .rhyme-banner {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 30px 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 35px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rhyme-banner h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .rhyme-banner h1 span {
+            display: inline-block;
+            animation: bounceLetter 2.5s ease-in-out infinite alternate;
+        }
+
+        .rhyme-banner h1 span:nth-child(2n) { animation-delay: 0.2s; color: #FF3366; }
+        .rhyme-banner h1 span:nth-child(3n) { animation-delay: 0.4s; color: #00E5FF; }
+        .rhyme-banner h1 span:nth-child(4n) { animation-delay: 0.6s; color: #FF9900; }
+        .rhyme-banner h1 span:nth-child(5n) { animation-delay: 0.8s; color: #00E676; }
+
+        @keyframes bounceLetter {
+            0% { transform: translateY(0) scale(1); text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+            100% { transform: translateY(-12px) scale(1.1); text-shadow: 0 10px 25px rgba(255,255,255,0.8); }
+        }
+
+        .rhyme-banner p {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 12px;
+            color: #cbd5e1;
+            letter-spacing: 1px;
+        }
+
+        /* --- Responsive Grid Layout --- */
+        .rhyme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- 3D Vibrant Card Design --- */
+        .rhyme-card {
+            border-radius: 30px;
+            padding: 25px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        .rhyme-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Corner EN / BN Toggle Switch Button */
+        .lang-toggle-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: #ffffff;
+            color: #0f172a;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.25s ease;
+            z-index: 5;
+        }
+
+        .lang-toggle-btn:hover {
+            transform: scale(1.1);
+            background: #FFD166;
+        }
+
+        .rhyme-emoji {
+            font-size: 4rem;
+            margin-top: 10px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4));
+            transition: transform 0.4s ease;
+        }
+
+        .rhyme-card:hover .rhyme-emoji {
+            transform: scale(1.15) rotate(6deg);
+        }
+
+        .rhyme-content {
+            width: 100%;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Large Readable Titles */
+        .rhyme-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        /* High Contrast Box for Text Readability */
+        .rhyme-text-box {
+            font-size: 1.25rem; /* Larger font size for easy kid reading */
+            font-weight: 700;
+            line-height: 1.7;
+            background: rgba(0, 0, 0, 0.45); /* Dark background for high contrast reading */
+            padding: 20px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+            white-space: pre-line;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Bottom Controls Container */
+        .card-actions {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .speaker-badge {
+            background: rgba(255, 255, 255, 0.25);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ffffff;
+            width: 100%;
+        }
+
+        .speaker-badge:hover {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .rhyme-banner h1 { font-size: 2.2rem; }
+            .rhyme-grid { grid-template-columns: 1fr; }
+            .rhyme-text-box { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-btn">⬅ Back to Learning World</a>
+
+    <!-- Banner Header -->
+    <header class="rhyme-banner">
+        <h1 id="banner-text">
+            <span>T</span><span>A</span><span>N</span><span>I</span><span>S</span><span>K</span><span>A</span>
+            <span> </span>
+            <span>M</span><span>O</span><span>N</span><span>D</span><span>A</span><span>L</span>
+        </h1>
+        <p>🎵 50 Nursery Rhymes (Click EN/BN Corner to Switch Language) 🎶</p>
+    </header>
+
+    <!-- 50 Rhyme Cards Container -->
+    <div class="rhyme-grid" id="rhyme-container"></div>
+
+    <script>
+        // --- MASTER LIST OF 50 FULL RHYMES ---
+        const rhymesList = [
+            {
+                enTitle: "Twinkle Twinkle Little Star",
+                bnTitle: "টুইংকল টুইংকল লিটল স্টার",
+                emoji: "⭐",
+                enText: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are!",
+                bnText: "মিটমিট করে জ্বলে ছোট তারা,\nভাবি আমি কী তুমি দিশাহারা!\nপৃথিবীর অনেক উঁচুতে তোমার স্থান,\nআকাশে হীরার মতো তোমার দ্যুতিমান।\nমিটমিট করে জ্বলে ছোট তারা,\nভাবি আমি কী তুমি দিশাহারা!"
+            },
+            {
+                enTitle: "Baa Baa Black Sheep",
+                bnTitle: "বা বা ব্ল্যাক শিপ",
+                emoji: "🐑",
+                enText: "Baa, baa, black sheep,\nHave you any wool?\nYes, sir, yes, sir,\nThree bags full;\nOne for the master,\nAnd one for the dame,\nAnd one for the little boy\nWho lives down the lane.",
+                bnText: "বা বা কালো ভেড়া,\nপশম আছে কি তোমার?\nহ্যাঁ মহাশয়, হ্যাঁ মহাশয়,\nতিন থলে ভরা।\nএক থলে মালিকের,\nএক থলে গিন্নির,\nআর এক থলে ছোট ছেলের\nযে থাকে গলির মোড়ে।"
+            },
+            {
+                enTitle: "Humpty Dumpty",
+                bnTitle: "হাম্পটি ডাম্পটি",
+                emoji: "🥚",
+                enText: "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men,\nCouldn't put Humpty together again.",
+                bnText: "হাম্পটি ডাম্পটি বসেছিল দেয়ালে,\nহাম্পটি ডাম্পটি পড়ে গেল অসাবধানে।\nরাজার সব ঘোড়া আর রাজার সব লোক,\nজোড়া দিতে পারল না তাকে আর তো।"
+            },
+            {
+                enTitle: "Jack and Jill",
+                bnTitle: "জ্যাক অ্যান্ড জিল",
+                emoji: "🪣",
+                enText: "Jack and Jill went up the hill,\nTo fetch a pail of water.\nJack fell down and broke his crown,\nAnd Jill came tumbling after.\nUp Jack got, and home did trot,\nAs fast as he could caper,\nTo old Dame Dob, who patched his knob\nWith vinegar and brown paper.",
+                bnText: "জ্যাক আর জিল গেল পাহাড়ে,\nএক বালতি জল আনতে সেখানে।\nজ্যাক পড়ে গিয়ে মাথায় পেল আঘাত,\nআর জিল গড়িয়ে পড়ল তার সাথে।\nজ্যাক উঠে দ্রুত দৌড়ে গেল বাড়ি,\nযত দ্রুত পারল সে গাড়ি,\nবুড়ি ডেব তার ক্ষতস্থানে দিল পটি\nসিরকা আর বাদামী কাগজ দিয়ে খাঁটি।"
+            },
+            {
+                enTitle: "Johny Johny Yes Papa",
+                bnTitle: "জনি জনি ইয়েস পাপা",
+                emoji: "🍬",
+                enText: "Johny, Johny,\nYes, Papa?\nEating sugar?\nNo, Papa!\nTelling lies?\nNo, Papa!\nOpen your mouth,\nHa! Ha! Ha!",
+                bnText: "জনি, জনি,\nহ্যাঁ পাপা?\nচিনি খাচ্ছো?\nনা পাপা!\nমিথ্যা বলছো?\nনা পাপা!\nমুখটি খোলো,\nহা! হা! হা!"
+            },
+            {
+                enTitle: "Hickory Dickory Dock",
+                bnTitle: "হিকোরি ডিকোরি ডক",
+                emoji: "🐭",
+                enText: "Hickory, dickory, dock,\nThe mouse ran up the clock.\nThe clock struck one,\nThe mouse ran down,\nHickory, dickory, dock.",
+                bnText: "হিকোরি, ডিকোরি, ডক,\nইঁদুরটি চড়ল ঘড়ির ওপর।\nঘড়িতে বাজল একটা,\nইঁদুরটি নামল দৌড়ে নিচে,\nহিকোরি, ডিকোরি, ডক।"
+            },
+            {
+                enTitle: "Rain Rain Go Away",
+                bnTitle: "রেইন রেইন গো অ্যাওয়ে",
+                emoji: "🌧️",
+                enText: "Rain, rain, go away,\nCome again another day.\nLittle Johny wants to play,\nRain, rain, go away.",
+                bnText: "বৃষ্টি, বৃষ্টি, চলে যাও,\nঅন্য কোনো দিন এসো গো।\nছোট জনি খেলতে চায়,\nবৃষ্টি, বৃষ্টি, দূরে যাও।"
+            },
+            {
+                enTitle: "Itsy Bitsy Spider",
+                bnTitle: "ইটসি বিটসি স্পাইডার",
+                emoji: "🕷️",
+                enText: "The itsy bitsy spider climbed up the waterspout.\nDown came the rain and washed the spider out.\nOut came the sun and dried up all the rain,\nAnd the itsy bitsy spider climbed up the spout again.",
+                bnText: "ছোট্ট ইঁদুর-মাকড়সা উঠল জলের পাইপে,\nবৃষ্টি এসে ধুয়ে তাকে দিল ফেলে নিচে।\nসূর্য উঠে শুকিয়ে দিল সব বৃষ্টি জল,\nআবার ছোট্ট মাকড়সা পাইপে চড়ল।"
+            },
+            {
+                enTitle: "Mary Had a Little Lamb",
+                bnTitle: "ম্যারির একটি ভেড়া ছিল",
+                emoji: "🐐",
+                enText: "Mary had a little lamb,\nIts fleece was white as snow.\nAnd everywhere that Mary went,\nThe lamb was sure to go.\nIt followed her to school one day,\nWhich was against the rule;\nIt made the children laugh and play\nTo see a lamb at school.",
+                bnText: "ম্যারির ছিল এক ছোট ভেড়া,\nযার পশম ছিল বরফের মতো সাদা।\nম্যারি যেখানেই যেত,\nভেড়াটিও সেখানে সাথে যেত।\nএকদিন সে স্কুলেও গেল সাথে,\nযা ছিল নিয়মের বাইরে পুরো।\nশিশুরা হেসে খেলা করল খুব\nভেড়াটিকে স্কুলে দেখে খুব।"
+            },
+            {
+                enTitle: "Row Row Row Your Boat",
+                bnTitle: "নৌকা বায়া",
+                emoji: "🚣",
+                enText: "Row, row, row your boat\nGently down the stream,\nMerrily, merrily, merrily, merrily,\nLife is but a dream.",
+                bnText: "বাইয়া চল, বাইয়া চল নৌকা তোমার\nধীরে ধীরে নদীর স্রোতে,\nআনন্দে, আনন্দে, আনন্দে,\nজীবন তো এক স্বপ্নের মতো।"
+            },
+            {
+                enTitle: "One Two Buckle My Shoe",
+                bnTitle: "ওয়ান টু বাকল মাই শু",
+                emoji: "👟",
+                enText: "One, two, buckle my shoe;\nThree, four, shut the door;\nFive, six, pick up sticks;\nSeven, eight, lay them straight;\nNine, ten, a big fat hen!",
+                bnText: "এক, দুই, জুতোর ফিতা বাঁধো;\nতিন, চার, দরজাটি বন্ধ করো;\nপাঁচ, ছয়, কাঠিগুলো তোলো;\nসাত, আট, সোজা করে রাখো;\nনয়, দশ, এক বড় মোটা মুরগি!"
+            },
+            {
+                enTitle: "Ring a Ring o' Roses",
+                bnTitle: "রিং আ রিং ও রোজেস",
+                emoji: "🌹",
+                enText: "Ring-a-ring-o' roses,\nA pocket full of posies,\nA-tishoo! A-tishoo!\nWe all fall down!",
+                bnText: "গোলাপ ফুলের রিং বানিয়ে,\nপকেট ভরা ফুল সাজিয়ে,\nআঁচি! আঁচি!\nসবাই নিচে পড়ে যাই!"
+            },
+            {
+                enTitle: "Old MacDonald Had a Farm",
+                bnTitle: "ওল্ড ম্যাকডোনাল্ডের খামার",
+                emoji: "🚜",
+                enText: "Old MacDonald had a farm, E-I-E-I-O!\nAnd on his farm he had a cow, E-I-E-I-O!\nWith a moo-moo here and a moo-moo there,\nHere a moo, there a moo, everywhere a moo-moo,\nOld MacDonald had a farm, E-I-E-I-O!",
+                bnText: "ওল্ড ম্যাকডোনাল্ডের ছিল খামার, ই-আই-ই-আই-ও!\nআর খামারে ছিল গাভী তার, ই-আই-ই-আই-ও!\nএখানে হাম্বা, ওখানে হাম্বা,\nসব জায়গায় হাম্বা হাম্বা,\nওল্ড ম্যাকডোনাল্ডের ছিল খামার, ই-আই-ই-আই-ও!"
+            },
+            {
+                enTitle: "The Wheels on the Bus",
+                bnTitle: "বাসের চাকা",
+                emoji: "🚌",
+                enText: "The wheels on the bus go round and round,\nRound and round, round and round.\nThe wheels on the bus go round and round,\nAll through the town.\nThe wipers on the bus go Swish, swish, swish!\nThe horn on the bus goes Beep, beep, beep!",
+                bnText: "বাসের চাকাগুলো ঘোরে গোল গোল,\nঘোরে গোল গোল, ঘোরে গোল গোল।\nবাসের চাকাগুলো ঘোরে গোল গোল,\nসারা শহর জুড়ে।\nওয়াইপারগুলো করে সুইশ, সুইশ, সুইশ!\nহর্নগুলো বাজে বিপ, বিপ, বিপ!"
+            },
+            {
+                enTitle: "Five Little Monkeys",
+                bnTitle: "পাঁচটি ছোট বাঁদর",
+                emoji: "🐒",
+                enText: "Five little monkeys jumping on the bed,\nOne fell off and bumped his head.\nMama called the doctor and the doctor said,\n\"No more monkeys jumping on the bed!\"",
+                bnText: "পাঁচটি ছোট বাঁদর লাফাচ্ছিল খাটে,\nএকজন পড়ে গিয়ে মাথায় পেল ব্যথা।\nমা ডাকল ডাক্তারকে, ডাক্তার বলল,\n\"আর কোনো বাঁদর লাফাবে না খাটে!\""
+            },
+            {
+                enTitle: "Teddy Bear Teddy Bear",
+                bnTitle: "টেডি বেয়ার টেডি বেয়ার",
+                emoji: "🧸",
+                enText: "Teddy bear, teddy bear, turn around,\nTeddy bear, teddy bear, touch the ground.\nTeddy bear, teddy bear, polish your shoes,\nTeddy bear, teddy bear, off to school!",
+                bnText: "টেডি বেয়ার, টেডি বেয়ার, ঘুরে দাঁড়াও,\nটেডি বেয়ার, টেডি বেয়ার, মাটি ছুঁয়ে নাও।\nটেডি বেয়ার, টেডি বেয়ার, জুতো পালিশ করো,\nটেডি বেয়ার, টেডি বেয়ার, স্কুলে এবার চলো!"
+            },
+            {
+                enTitle: "Ding Dong Bell",
+                bnTitle: "ডিং ডং বেল",
+                emoji: "🔔",
+                enText: "Ding, dong, bell,\nPussy's in the well.\nWho put her in?\nLittle Johnny Thin.\nWho pulled her out?\nLittle Tommy Stout.",
+                bnText: "ডিং, ডং, বেল,\nবিড়ালটি পড়েছে কুয়োতে।\nকে তাকে ফেলল?\nচিকন ছোট জনি।\nকে তাকে তুলল?\nমোটা ছোট টমি।"
+            },
+            {
+                enTitle: "Hot Cross Buns",
+                bnTitle: "হট ক্রস বানস",
+                emoji: "🥖",
+                enText: "Hot cross buns!\nHot cross buns!\nOne a penny, two a penny,\nHot cross buns!\nIf you have no daughters,\nGive them to your sons;\nOne a penny, two a penny,\nHot cross buns!",
+                bnText: "গরম ক্রস রুটি!\nগরম ক্রস রুটি!\nএক পয়সায় একটা, দুই পয়সায় দুটো,\nগরম ক্রস রুটি!\nযদি মেয়ে না থাকে,\nছেলেদের দাও খেতে;\nএক পয়সায় একটা, দুই পয়সায় দুটো!"
+            },
+            {
+                enTitle: "Pat-a-Cake",
+                bnTitle: "প্যাট-এ-কেক",
+                emoji: "🎂",
+                enText: "Pat-a-cake, pat-a-cake, baker's man,\nBake me a cake as fast as you can;\nPat it and prick it, and mark it with B,\nAnd put it in the oven for baby and me.",
+                bnText: "প্যাট-এ-কেক, প্যাট-এ-কেক, রুটিওয়ালা ভাই,\nযত দ্রুত পারো কেক তৈরি চাই;\nচাপড়াও, ছিদ্র করো, 'B' চিহ্ন দাও,\nখোকা আর আমার জন্য ওভেনে সেঁকে নাও।"
+            },
+            {
+                enTitle: "Little Miss Muffet",
+                bnTitle: "লিটল মিস মাফেট",
+                emoji: "🥣",
+                enText: "Little Miss Muffet\nSat on a tuffet,\nEating her curds and whey;\nThere came a big spider,\nWho sat down beside her\nAnd frightened Miss Muffet away.",
+                bnText: "ছোট্ট মিস মাফেট\nবসেছিল টুলে,\nদই আর ছানা খাচ্ছিল সুখে;\nএল এক বড় মাকড়সা,\nবসল তার পাশে এসে,\nভয় পেয়ে মিস মাফেট পালাল দ্রুত ধেয়ে।"
+            },
+            {
+                enTitle: "London Bridge is Falling Down",
+                bnTitle: "লন্ডন ব্রিজ ভাঙছে",
+                emoji: "🌉",
+                enText: "London Bridge is falling down,\nFalling down, falling down.\nLondon Bridge is falling down,\nMy fair lady.\nBuild it up with wood and clay,\nWood and clay will wash away.",
+                bnText: "লন্ডন ব্রিজ ভেঙে পড়ছে,\nভেঙে পড়ছে, ভেঙে পড়ছে।\nলন্ডন ব্রিজ ভেঙে পড়ছে,\nআমার সুন্দরী নারী।\nকাঠ আর কাদা দিয়ে বানাও তাকে,\nকাঠ আর কাদা ভেসে যাবে জলে।"
+            },
+            {
+                enTitle: "Rock-a-bye Baby",
+                bnTitle: "রক-এ-বাই বেবি",
+                emoji: "👶",
+                enText: "Rock-a-bye baby, on the treetop,\nWhen the wind blows the cradle will rock;\nWhen the bough breaks the cradle will fall,\nAnd down will come baby, cradle and all.",
+                bnText: "ঘুম পাড়ানি খোকা, গাছের ডালে দোলনা,\nবাতাস বইলে দোলনা দোলে সুখে;\nডাল যদি ভাঙে দোলনা পড়বে নিচে,\nখোকা আর দোলনা সব আসবে নেমে।"
+            },
+            {
+                enTitle: "Hey Diddle Diddle",
+                bnTitle: "হে ডিডল ডিডল",
+                emoji: "🐮",
+                enText: "Hey diddle, diddle,\nThe cat and the fiddle,\nThe cow jumped over the moon;\nThe little dog laughed\nTo see such sport,\nAnd the dish ran away with the spoon.",
+                bnText: "হে ডিডল, ডিডল,\nবিড়াল আর বেহালা,\nগরুটি দিল লাফ চাঁদের ওপর;\nছোট কুকুরটি হাসল\nএমন খেলা দেখে,\nআর থালাটি পালিয়ে গেল চামচটি নিয়ে।"
+            },
+            {
+                enTitle: "Three Blind Mice",
+                bnTitle: "তিনটি অন্ধ ইঁদুর",
+                emoji: "🕶️",
+                enText: "Three blind mice, see how they run!\nThey all ran after the farmer's wife,\nWho cut off their tails with a carving knife,\nDid you ever see such a sight in your life,\nAs three blind mice?",
+                bnText: "তিনটি অন্ধ ইঁদুর, দেখো কেমন দৌড়ায়!\nতারা সবাই ছোটাল কৃষকের বউয়ের পিছে,\nযে তাদের লেজ কাটল ধারালো ছুরি দিয়ে,\nএমন দৃশ্য কি দেখেছ জীবনে কখনো,\nতিন অন্ধ ইঁদুরের মতো?"
+            },
+            {
+                enTitle: "Pease Porridge Hot",
+                bnTitle: "মটরশুঁটির সুপ",
+                emoji: "🍲",
+                enText: "Pease porridge hot, pease porridge cold,\nPease porridge in the pot, nine days old.\nSome like it hot, some like it cold,\nSome like it in the pot, nine days old.",
+                bnText: "মটর সুপ গরম, মটর সুপ ঠান্ডা,\nপাত্রে রাখা সুপ নয় দিনের পুরানো।\nকেউ পছন্দ করে গরম, কেউ পছন্দ করে ঠান্ডা,\nকেউ পছন্দ করে পাত্রে রাখা নয় দিনের পুরানো।"
+            },
+            {
+                enTitle: "Aam Pata Jora Jora",
+                bnTitle: "আম পাতা জোড়া জোড়া",
+                emoji: "🍃",
+                enText: "Am pata jora jora,\nMarbo chabuk chorbo ghora,\nO re babu ghure dara,\nAche amar chabuk khora.",
+                bnText: "আম পাতা জোড়া জোড়া,\nমারবো চাবুক চড়বো ঘোড়া,\nও রে বাবু ঘুরে দাঁড়া,\nআসছে আমার পাগলা ঘোড়া।"
+            },
+            {
+                enTitle: "Hattima Tim Tim",
+                bnTitle: "হাট্টিমা টিম টিম",
+                emoji: "🦤",
+                enText: "Hattima tim tim,\nTara mathe pare dim.\nTader khare duto shing,\nTara hattima tim tim.",
+                bnText: "হাট্টিমা টিম টিম,\nতারা মাঠে পাড়ে ডিম।\nতাদের মাথায় দুটো শিং,\nতারা হাট্টিমা টিম টিম।"
+            },
+            {
+                enTitle: "Khokon Khokon Kore Maya",
+                bnTitle: "খোকন খোকন করে মায়া",
+                emoji: "🍼",
+                enText: "Khokon khokon kore maya,\nKhokon geche bombee para.\nKhokon re tui ghore ay,\nDudh bhat khabi ay.",
+                bnText: "খোকন খোকন করে মায়া,\nখোকন গেছে বোম্বে পাড়া।\nখোকন রে তুই ঘরে আয়,\nদুধ ভাত খাবি আয়।"
+            },
+            {
+                enTitle: "Ay Chelera Ay Meyera",
+                bnTitle: "আয় ছেলেরা আয় মেয়েরা",
+                emoji: "🪁",
+                enText: "Ay chelera ay meyera ful tulite jay,\nFuler mala golay diya mamer bari jay.\nMamer bari bhalo khabar, khaite bhalo lage,\nJhorer dine am kurate khub anondo jage.",
+                bnText: "আয় ছেলেরা আয় মেয়েরা ফুল তুলতে যাই,\nফুলের মালা গলায় দিয়ে মামার বাড়ি যাই।\nমামার বাড়ি ভারী মজা, জামাই আদর মেলে,\nঝড়ের দিনে আম কুড়াতে কত আনন্দ মেলে।"
+            },
+            {
+                enTitle: "Agdum Bagdum Ghoradum",
+                bnTitle: "আগডুম বাগডুম ঘোড়াডুম",
+                emoji: "🥁",
+                enText: "Agdum bagdum ghoradum saje,\nDhak dhol kasor baje.\nSaje re shaje ram shalgire,\nO re shaji tui kothay jabi?",
+                bnText: "আগডুম বাগডুম ঘোড়াডুম সাজে,\nঢাক ঢোল কাঁসর বাজে।\nসাজে রে সাজে রাম শালগিরে,\nও রে সাজি তুই কোথায় যাবি?"
+            },
+            {
+                enTitle: "Chad Mama Tip Diye Ja",
+                bnTitle: "চাঁদ মামা টিপ দিয়ে যা",
+                emoji: "🌙",
+                enText: "Chad mama tip diye ja,\nChader kopale chad tip diye ja.\nDhan bhangle kuro debo,\nRui macher muro debo.",
+                bnText: "চাঁদ মামা টিপ দিয়ে যা,\nচাঁদের কপালে চাঁদ টিপ দিয়ে যা।\nধান ভাঙলে কুঁড়ো দেবো,\nরুই মাছের মুড়ো দেবো।"
+            },
+            {
+                enTitle: "Tai Tai Tai Mamar Bari Jai",
+                bnTitle: "তাই তাই তাই মামার বাড়ি যাই",
+                emoji: "🍌",
+                enText: "Tai tai tai mamar bari jai,\nMama dilo kola ta khey shas pai.\nMami dilo dudh bhat, khele amar pet bhoray,\nMamar bari khub moja, anondo na phuray.",
+                bnText: "তাই তাই তাই মামার বাড়ি যাই,\nমামা দিলো কলা তা খেয়ে স্বাস পাই।\nমামী দিলো দুধ ভাত, খেলে পেট ভরায়,\nমামার বাড়ি খুব মজা, আনন্দ না ফুরায়।"
+            },
+            {
+                enTitle: "Ay Re Ay Tiye",
+                bnTitle: "আয় রে আয় টিয়ে",
+                emoji: "🦜",
+                enText: "Ay re ay tiye,\nNaye bhora diye.\nGhatate jani na, kothay jabi,\nMamer bari giye tui khabar khabi.",
+                bnText: "আয় রে আয় টিয়ে,\nনায়ে ভরা দিয়ে।\nনা নিয়ে গেলি বোয়াল মাছে,\nতাই দেখে কোলা ব্যাং নাচছে।"
+            },
+            {
+                enTitle: "Bhor Holo Dor Kholo",
+                bnTitle: "ভোর হলো দোর খোলো",
+                emoji: "🌅",
+                enText: "Bhor holo dor kholo khukumoni utho re,\nOi dake jakhane pakhi gulo shob re.\nUtho utho khukumoni chokh melo re,\nSokal er misti alo uthe geche re.",
+                bnText: "ভোর হলো দোর খোলো খুকুমণি ওঠো রে,\nঐ ডাকে জুঁই-শাখে ফুল-খুকি ছোট রে।\nখুকুমণি ওঠো রে, চোখ মেলে চাও রে,\nসকালের মিষ্টি আলো ঘরে এল রে।"
+            },
+            {
+                enTitle: "Khokon Khokon Dak Pari",
+                bnTitle: "খোকন খোকন ডাক পাড়ি",
+                emoji: "🏡",
+                enText: "Khokon khokon dak pari,\nKhokon moder kar bari?\nAyo re khokon ghore ay,\nMisti bhat tui khey jay.",
+                bnText: "খোকন খোকন ডাক পাড়ি,\nখোকন মোদের কার বাড়ি?\nআয় রে খোকন ঘরে আয়,\nক্ষীর ননী তুই খেয়ে যা।"
+            },
+            {
+                enTitle: "Sleeping Bunnies",
+                bnTitle: "ঘুমন্ত খরগোশ",
+                emoji: "🐇",
+                enText: "See the little bunnies sleeping until it's nearly noon,\nShall we wake them with a merry tune?\nThey're so still, are they ill?\nHop little bunnies, hop, hop, hop!\nHop little bunnies, hop, hop, hop!",
+                bnText: "ছোট্ট খরগোশগুলো ঘুমাচ্ছে দুপুর পর্যন্ত,\nতুলে দেব কি তাদের মিষ্টি গানে?\nতারা স্থির, তারা কি অসুস্থ?\nলাফাও ছোট খরগোশ, লাফাও, লাফাও, লাফাও!"
+            },
+            {
+                enTitle: "Head Shoulders Knees and Toes",
+                bnTitle: "মাথা ও হাঁটু",
+                emoji: "🧘",
+                enText: "Head, shoulders, knees and toes, knees and toes,\nHead, shoulders, knees and toes, knees and toes,\nAnd eyes and ears and mouth and nose,\nHead, shoulders, knees and toes, knees and toes!",
+                bnText: "মাথা, কাঁধ, হাঁটু আর আঙুল, হাঁটু আর আঙুল,\nমাথা, কাঁধ, হাঁটু আর আঙুল, হাঁটু আর আঙুল,\nআর চোখ আর কান আর মুখ আর নাক,\nমাথা, কাঁধ, হাঁটু আর আঙুল, হাঁটু আর আঙুল!"
+            },
+            {
+                enTitle: "If You're Happy and You Know It",
+                bnTitle: "যদি তুমি খুশি হও",
+                emoji: "👏",
+                enText: "If you're happy and you know it, clap your hands!\nIf you're happy and you know it, clap your hands!\nIf you're happy and you know it, and you really want to show it,\nIf you're happy and you know it, clap your hands!",
+                bnText: "যদি তুমি খুশি হও, হাত তালি দাও!\nযদি তুমি খুশি হও, হাত তালি দাও!\nযদি তুমি খুশি হও আর দেখাতে চাও সবাইকে,\nযদি তুমি খুশি হও, হাত তালি দাও!"
+            },
+            {
+                enTitle: "Where is Thumbkin?",
+                bnTitle: "বুড়ো আঙুল কোথায়?",
+                emoji: "👍",
+                enText: "Where is Thumbkin? Where is Thumbkin?\nHere I am! Here I am!\nHow are you today, sir? Very well, I thank you.\nRun away, run away.",
+                bnText: "বুড়ো আঙুল কোথায়? বুড়ো আঙুল কোথায়?\nএই তো আমি! এই তো আমি!\nআজ কেমন আছেন মহাশয়? খুব ভালো, ধন্যবাদ।\nছুটে পালিয়ে যাও, ছুটে পালিয়ে যাও।"
+            },
+            {
+                enTitle: "Chubby Cheeks",
+                bnTitle: "গোলগাল গাল",
+                emoji: "😊",
+                enText: "Chubby cheeks, dimpled chin,\nRosy lips, teeth within,\nCurly hair, very fair,\nEyes are blue, lovely too,\nTeacher's pet, is that you?\nYes, yes, yes!",
+                bnText: "গোলগাল গাল, টোল পড়া থুতনি,\nগোলাপী ঠোঁট, ভেতরে দাঁত মিষ্টি,\nকঁকড়ানো চুল, ফর্সা গায়ের রং,\nচোখ দুটো নীল, দেখতে সুন্দর ভারী,\nশিক্ষকের প্রিয় খোকা, তুমি কি সেজন?\nহ্যাঁ, হ্যাঁ, হ্যাঁ!"
+            },
+            {
+                enTitle: "Doctor Foster",
+                bnTitle: "ডক্টর ফস্টার",
+                emoji: "🌧️",
+                enText: "Doctor Foster went to Gloucester,\nIn a shower of rain;\nHe stepped in a puddle, right up to his middle,\nAnd he never went there again.",
+                bnText: "ডক্টর ফস্টার গেলেন গ্লসটারে,\nপ্রবল বৃষ্টির মাঝে;\nকোমর পর্যন্ত কাদায় পড়লেন তিনি গিয়ে,\nআর কখনো সেখানে যাননি ভয়ে।"
+            },
+            {
+                enTitle: "Georgy Porgy",
+                bnTitle: "জর্জি পর্জি",
+                emoji: "🥧",
+                enText: "Georgy Porgy, pudding and pie,\nKissed the girls and made them cry;\nWhen the boys came out to play,\nGeorgy Porgy ran away.",
+                bnText: "জর্জি পর্জি, পুডিং আর পাই,\nমেয়েদের আদর করে কাঁদায় ভাই;\nছেলেরা যখন খেলতে এল মাঠে,\nজর্জি পর্জি পালাল চটপটে।"
+            },
+            {
+                enTitle: "Simple Simon",
+                bnTitle: "সিম্পল সাইমন",
+                emoji: "🥐",
+                enText: "Simple Simon met a pieman,\nGoing to the fair;\nSays Simple Simon to the pieman,\n\"Let me taste your ware.\"",
+                bnText: "সহজ সাইমন দেখল এক রুটিওয়ালা,\nমেলায় সে যাচ্ছিল হেঁটে;\nসাইমন বলল রুটিওয়ালাকে গিয়ে,\n\"চাখতে দাও তোমার খাবার আমাকে।\""
+            },
+            {
+                enTitle: "Sing a Song of Sixpence",
+                bnTitle: "সিক্সপেন্স গান",
+                emoji: "👑",
+                enText: "Sing a song of sixpence,\nA pocket full of rye;\nFour and twenty blackbirds,\nBaked in a pie.",
+                bnText: "গাও গান ছয় পয়সার,\nপকেট ভরা রাই ধান;\nচব্বিশটি কালো পাখি,\nকেকের ভেতর সেঁকা গান।"
+            },
+            {
+                enTitle: "Tom Tom the Piper's Son",
+                bnTitle: "পাইপারের ছেলে টম",
+                emoji: "🐖",
+                enText: "Tom, Tom, the piper's son,\nStole a pig and away did run;\nThe pig was eat, and Tom was beat,\nAnd Tom went crying down the street.",
+                bnText: "টম, টম, বাঁশিওয়ালার ছেলে,\nইঁদুর চুুরি করে পালাল দ্রুত পদে;\nইঁদুরটি খাওয়া হলো, টম মার খেল,\nআর কানতে কানতে রাস্তায় চলে গেল।"
+            },
+            {
+                enTitle: "Little Boy Blue",
+                bnTitle: "ছোট্ট নীল ছেলে",
+                emoji: "🎺",
+                enText: "Little Boy Blue, come blow your horn,\nThe sheep's in the meadow, the cow's in the corn;\nWhere is the boy who looks after the sheep?\nHe's under a haystack, fast asleep.",
+                bnText: "ছোট্ট নীল ছেলে, বাজাও তোমার শিঙা,\nভেড়াগুলো মাঠে, গাভীগুলো ক্ষেতে গিয়ে ধরেছে দিশা;\nকোথায় সে ছেলে যে পাহারা দেয় ভেড়া?\nখড়ের গাদার নিচে ঘুমে সে অচেতন হয়ে পড়ে থাকা।"
+            },
+            {
+                enTitle: "Baa Baa Pink Sheep",
+                bnTitle: "গোলাপী ভেড়া",
+                emoji: "🦩",
+                enText: "Baa, baa, pink sheep, have you any dots?\nYes sir, yes sir, lots and lots!\nSome on my tummy, some on my toes,\nAnd one big dot right on my nose!",
+                bnText: "বা বা গোলাপী ভেড়া, আছে কি তোমার দাগ?\nহ্যাঁ মহাশয়, হ্যাঁ মহাশয়, অনেক অনেক দাগ!\nকিছু আমার পেটে, কিছু পায়ের আঙুলে,\nআর এক বড় দাগ নাকের ওপরে!"
+            },
+            {
+                enTitle: "Star Light Star Bright",
+                bnTitle: "উজ্জ্বল তারা",
+                emoji: "🌌",
+                enText: "Star light, star bright,\nFirst star I see tonight;\nI wish I may, I wish I might,\nHave the wish I wish tonight.",
+                bnText: "তারার আলো, তারা উজ্জ্বল,\nপ্রথম তারা দেখছি আজ আকাশে সব;\nআশা করি আমার ইচ্ছা পূরণ হবে আজ রাতে,\nযা চেয়েছি মনে মনে গোপনে।"
+            },
+            {
+                enTitle: "Apples and Bananas",
+                bnTitle: "আপেল ও কলা",
+                emoji: "🍎",
+                enText: "I like to eat, eat, eat apples and bananas,\nI like to eat, eat, eat apples and bananas,\nI like to ate, ate, ate ay-ples and ba-nay-nays!",
+                bnText: "আমি খেতে ভালোবাসি আপেল আর কলা,\nআমি খেতে ভালোবাসি আপেল আর কলা,\nমিষ্টি স্বাদের ফল খেতে কত যে ভালো লাগা!"
+            },
+            {
+                enTitle: "Good Night Sleep Tight",
+                bnTitle: "শুভ রাত্রি",
+                emoji: "🛌",
+                enText: "Good night, sleep tight,\nDon't let the bedbugs bite!\nWake up bright, in the morning light,\nTo do what's right with all your might!",
+                bnText: "শুভ রাত্রি, ঘুমাও সুখে,\nপোকার কামড় যেন না লাগে গা ঘেঁষে!\nসকালের আলোয় জাগো মিষ্টি হেসে,\nসব কাজ করো শক্তিতে ভালোবেসে!"
+            }
+        ];
+
+        // --- AUTOMATIC GRADIENTS ---
+        const colorGradients = [
+            "linear-gradient(135deg, #FF3366 0%, #BA265E 100%)",
+            "linear-gradient(135deg, #00E5FF 0%, #008CB3 100%)",
+            "linear-gradient(135deg, #9933FF 0%, #591A99 100%)",
+            "linear-gradient(135deg, #FF9900 0%, #B36B00 100%)",
+            "linear-gradient(135deg, #00E676 0%, #00994D 100%)",
+            "linear-gradient(135deg, #2979FF 0%, #154599 100%)",
+            "linear-gradient(135deg, #FF1744 0%, #990E28 100%)",
+            "linear-gradient(135deg, #D500F9 0%, #800095 100%)",
+            "linear-gradient(135deg, #00BFA5 0%, #007363 100%)",
+            "linear-gradient(135deg, #FFC400 0%, #997600 100%)"
+        ];
+
+        const container = document.getElementById('rhyme-container');
+
+        // --- RENDER 50 CARDS ---
+        rhymesList.forEach((rhyme, index) => {
+            const card = document.createElement('div');
+            card.className = 'rhyme-card';
+            
+            const gradient = colorGradients[index % colorGradients.length];
+            card.style.background = gradient;
+            card.style.border = "2px solid rgba(255, 255, 255, 0.35)";
+
+            // State to keep track of current language for this card (Default: EN)
+            let isBengali = false;
+
+            card.innerHTML = `
+                <!-- EN / BN Toggle Switch Button in Corner -->
+                <button class="lang-toggle-btn" id="lang-btn-${index}">🌐 BN</button>
+                
+                <div class="rhyme-emoji">${rhyme.emoji}</div>
+                <div class="rhyme-content">
+                    <div class="rhyme-title" id="title-${index}">${rhyme.enTitle}</div>
+                    <div class="rhyme-text-box" id="text-${index}">${rhyme.enText}</div>
+                </div>
+                <div class="card-actions">
+                    <button class="speaker-badge" id="speak-btn-${index}">🔊 Listen Rhyme</button>
+                </div>
+            `;
+
+            container.appendChild(card);
+
+            // Select Card Elements
+            const langBtn = card.querySelector(`#lang-btn-${index}`);
+            const titleEl = card.querySelector(`#title-${index}`);
+            const textEl = card.querySelector(`#text-${index}`);
+            const speakBtn = card.querySelector(`#speak-btn-${index}`);
+
+            // Language Switch Logic (EN <-> BN)
+            langBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Stop parent click event
+                isBengali = !isBengali;
+                
+                if (isBengali) {
+                    titleEl.innerText = rhyme.bnTitle;
+                    textEl.innerText = rhyme.bnText;
+                    langBtn.innerText = "🌐 EN";
+                    langBtn.style.background = "#FFD166";
+                } else {
+                    titleEl.innerText = rhyme.enTitle;
+                    textEl.innerText = rhyme.enText;
+                    langBtn.innerText = "🌐 BN";
+                    langBtn.style.background = "#ffffff";
+                }
+            });
+
+            // Audio Speech Synthesis Trigger
+            speakBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                card.style.transform = "scale(0.97)";
+                setTimeout(() => { card.style.transform = ""; }, 150);
+
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    
+                    const readText = isBengali ? (rhyme.bnTitle + ". " + rhyme.bnText) : (rhyme.enTitle + ". " + rhyme.enText);
+                    const speech = new SpeechSynthesisUtterance(readText);
+                    speech.rate = 0.85; 
+                    speech.pitch = 1.1; 
+                    window.speechSynthesis.speak(speech);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
